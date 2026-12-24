@@ -100,11 +100,6 @@ def main():
         
         start_t = time.time()
         
-        # Modify config on fly for ablations if needed, but we set it above.
-        # Actually, for no_verifier, we might need a way to tell run_negotiation to ignore verifier failures
-        # Or just patch verify_certificate?
-        # Let's handle it by wrapping verification in negotiation. 
-        # I'll update negotiation.py to check config['pcn'].get('require_verifier_pass', True)
         
         result = run_negotiation(uid, user_cands, items_df, config, gemini)
         end_t = time.time()
